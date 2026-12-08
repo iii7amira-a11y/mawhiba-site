@@ -122,3 +122,45 @@ body[data-page=program] .program-heading{padding-top:26px}body[data-page=program
 
 
 .bebras-family{display:flex;align-items:center;gap:2rem;justify-content:space-between;background:#f8eff5;color:#4b3057;border-inline-start:4px solid #bc87a9;padding:1.25rem clamp(1rem,3vw,2.5rem);border-radius:1rem;margin-block:1rem}.bebras-family h2{font-size:clamp(1.15rem,2vw,1.55rem);margin:0}.bebras-family p{margin:.35rem 0 0}.bebras-family a{flex:none}@media(max-width:700px){.bebras-family{align-items:start;flex-direction:column;gap:.7rem}}
+
+/* Achievements board */
+.achievements-board{position:relative;overflow:hidden;margin-bottom:40px;padding:clamp(26px,4vw,44px);border-radius:var(--radius);background:linear-gradient(135deg,#4b3057 0%,#6e4467 55%,#956080 100%);color:#fff;box-shadow:0 24px 50px -30px rgba(75,48,87,.7)}
+.achievements-board:before{content:"";position:absolute;inset-inline-start:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.achievements-head{position:relative;max-width:680px}
+.achievements-board .catalog-overline{color:#f0d6e6}
+.achievements-head h2{color:#fff;margin:6px 0 8px;font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.achievements-head p{color:#f3e4ed;margin:0;font-size:15px;line-height:1.9}
+.achievements-body{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:28px;align-items:stretch}
+.score-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.score-card{display:flex;align-items:center;gap:18px;padding:20px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(4px)}
+.score-ring{--pct:0;flex:none;display:grid;place-content:center;text-align:center;width:112px;height:112px;border-radius:50%;background:radial-gradient(closest-side,#5b3a5f 78%,transparent 80% 100%),conic-gradient(#f6d8ea calc(var(--pct)*1%),rgba(255,255,255,.18) 0)}
+.score-ring b{font-size:28px;line-height:1.1;color:#fff}
+.score-ring small{font-size:12px;color:#ecd3e2}
+.score-meta{display:flex;flex-direction:column;gap:2px}
+.score-meta strong{font-size:40px;line-height:1.1;color:#fff}
+.score-meta span{font-size:16px;color:#f7e9f1}
+.score-meta em{font-style:normal;font-size:12.5px;color:#e4c7d8;margin-top:6px}
+.honor-card{display:flex;gap:16px;align-items:center;padding:16px;border-radius:16px;background:#fff;color:var(--ink)}
+.honor-thumb{flex:none;width:110px;aspect-ratio:4/5;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--blush)}
+.honor-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.honor-thumb:hover img{transform:scale(1.04)}
+.honor-badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--blush-2);color:var(--rose)}
+.honor-card h3{margin:8px 0 6px;font-size:18px;color:var(--purple)}
+.honor-card p{margin:0;font-size:14px;color:var(--muted)}
+.achievements-note{position:relative;display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.12);font-size:14px;color:#fff}
+.achievements-note svg{width:16px;height:16px}
+@media(max-width:900px){.achievements-body{grid-template-columns:1fr}}
+@media(max-width:560px){.score-cards{grid-template-columns:1fr}.score-ring{width:96px;height:96px}.score-ring b{font-size:24px}.score-meta strong{font-size:34px}}
+
+/* Program films gallery */
+.program-films{padding-block:36px 10px}
+.films-head h2{margin:4px 0 22px;color:var(--purple);font-size:clamp(1.5rem,3vw,2.2rem)}
+.films-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.film-card{margin:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.film-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#f5edf3}
+.film-card figcaption{padding:12px 14px 14px}
+.film-card h3{margin:0 0 4px;font-size:15.5px;color:var(--purple);line-height:1.6}
+.film-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.8}
+@media(max-width:980px){.films-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.films-grid{gap:12px}.film-card figcaption{padding:10px}.film-card h3{font-size:14px}.film-card p{display:none}}
+.achievements-wrap{padding-top:36px}.achievements-wrap .achievements-board{margin-bottom:8px}
