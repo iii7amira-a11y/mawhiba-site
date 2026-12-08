@@ -566,6 +566,26 @@ window.PORTAL = {
       ],
       "announcements": [
         {
+          "title": "حفل تكريم نجمات بيبراس موهبة ٢٠٢٦",
+          "imageUrl": "assets/updates/bebras-honor-poster.png"
+        },
+        {
+          "title": "إنجازات طالبات بيبراس موهبة ٢٠٢٦",
+          "imageUrl": "assets/updates/bebras-results-infographic.png"
+        },
+        {
+          "title": "استعد لاختبار بيبراس موهبة",
+          "imageUrl": "assets/updates/bebras-prep-balance.png"
+        },
+        {
+          "title": "إلى نجمتي المبدعة",
+          "imageUrl": "assets/updates/bebras-motivation-student.png"
+        },
+        {
+          "title": "إلى من كانت خلف كل خطوة",
+          "imageUrl": "assets/updates/bebras-motivation-family.png"
+        },
+        {
           "title": "موعد اختبار بيبراس الرسمي",
           "imageUrl": "assets/updates/bebras-exam-reminder.png"
         },
@@ -637,7 +657,7 @@ window.PORTAL = {
       "shortTitle": "بيبراس",
       "schoolNote": "ضمن البرامج التي نعمل عليها في المدرسة",
       "preparationNote": "ابدأ بالمكتبة الرسمية، ثم جرّب الاختبار التجريبي عبر موقع المسابقة خلال الفترة المحددة. تتناول التهيئة التفكيك واكتشاف الأنماط والتجريد والتفكير الخوارزمي.",
-      "updatedAt": "٥ نوفمبر ٢٠٢٦م",
+      "updatedAt": "٨ ديسمبر ٢٠٢٦م",
       "sourceName": "موقع بيبراس السعودية الرسمي",
       "verifiedAt": "٥ نوفمبر ٢٠٢٦م",
       "facts": [
@@ -656,11 +676,44 @@ window.PORTAL = {
       ],
       "category": "competitions",
       "tagline": "كل مسألة… فرصة لطريقة جديدة في التفكير.",
-      "executionStatus": "جارٍ الاستعداد للاختبار الرسمي",
+      "executionStatus": "بإنتظار إعلان النتائج",
       "participantCount": 7,
-      "results": "يُحدَّث لاحقًا",
-      "achievements": "يُحدَّث لاحقًا",
-      "evidenceStatus": "يُحدَّث لاحقًا",
+      "results": "إعلان النتائج الرسمية في ٥ يناير ٢٠٢٧م، بحسب الجدول الزمني للمسابقة.",
+      "achievements": "حصلت ٥ طالبات على ٣٨٠ من ٤٠٠ درجة، وحصلت طالبة واحدة على ٣٣٠ من ٤٠٠ درجة. وتُكرَّم المشاركات في حفل تكريم بيبراس موهبة ٢٠٢٦.",
+      "evidenceStatus": "توثيق ورشة مختبر بيبراس وفيديوهات الاستعداد متاحة في تبويب الإعلانات.",
+      "activities": [
+        {
+          "title": "ورشة مختبر بيبراس",
+          "description": "توثيق لورشة مختبر بيبراس في المدرسة.",
+          "images": []
+        }
+      ],
+      "films": [
+        {
+          "title": "إعلان حفل تكريم بيبراس موهبة",
+          "description": "الإعلان الرسمي لحفل تكريم نجمات بيبراس موهبة ٢٠٢٦.",
+          "label": "فيديو إعلان حفل التكريم",
+          "src": "assets/updates/bebras-honor-motion.mp4"
+        },
+        {
+          "title": "ورشة مختبر بيبراس",
+          "description": "لقطات من ورشة مختبر بيبراس في المدرسة.",
+          "label": "فيديو ورشة مختبر بيبراس",
+          "src": "assets/updates/bebras-workshop-lab.mp4"
+        },
+        {
+          "title": "استعدي لاختبار بيبراس موهبة",
+          "description": "فيديو تهيئة قبل الاختبار الرسمي.",
+          "label": "فيديو الاستعداد لاختبار بيبراس موهبة",
+          "src": "assets/updates/bebras-prep-test.mp4"
+        },
+        {
+          "title": "دليل الاستعداد لبيبراس موهبة",
+          "description": "فيديو دليل الاستعداد للاختبار.",
+          "label": "فيديو دليل الاستعداد لبيبراس موهبة",
+          "src": "assets/updates/bebras-prep-guide.mp4"
+        }
+      ],
       "executionPeriod": "٦ أكتوبر – ٥ ديسمبر ٢٠٢٦م، من فتح التسجيل حتى الاختبار الرسمي.",
       "displayTitle": "مسابقة بيبراس موهبة للمعلوماتية",
       "students": {

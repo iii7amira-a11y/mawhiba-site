@@ -123,12 +123,8 @@ function initProgramTabs(p){
  for(const id of ['preparation','training','challenge']){const section=host.querySelector('#'+id);if(section)panels.training.appendChild(section)}
  if(panels.training&&!panels.training.childElementCount){panels.training.innerHTML=`<div class="section wrap"><div class="content-empty"><span aria-hidden="true">${icon('file')}</span><div><h3>${p.newProgram?CATALOG_UNKNOWN:'مواد التهيئة والتدريب'}</h3><p>${p.files.length?'استكشف مواد التهيئة المتاحة لهذا البرنامج في تبويب الملفات.':'تُضاف مواد التدريب الخاصة بهذا البرنامج بعد اعتمادها.'}</p>${p.files.length?'<button type="button" class="button secondary" data-open-program-tab="files">استعرض الملفات ←</button>':''}</div></div></div>`}
  panels.files.appendChild(host.querySelector('#program-files'));panels.announcements.appendChild(host.querySelector('#program-dates'));
- if(p.id==='bebras'){
-  const film=document.createElement('section');
-  film.className='wrap autumn-film';
-  film.innerHTML='<div><h2>إعلان بيبراس موهبة</h2><p>من حملة المدرسة للتعريف بالمسابقة والتذكير بموعد إغلاق التسجيل.</p></div><video controls playsinline preload="metadata" aria-label="فيديو حملة التسجيل في بيبراس" src="assets/updates/bebras-campaign.mp4"></video>';
-  panels.announcements.prepend(film);
- }
+ const films=(p.films||[]).map(f=>{const section=document.createElement('section');section.className='wrap autumn-film';section.innerHTML=`<div><h2>${esc(f.title)}</h2><p>${esc(f.description)}</p></div><video controls playsinline preload="metadata" aria-label="${esc(f.label||f.title)}" src="${esc(f.src)}"></video>`;return section});
+ panels.announcements.prepend(...films);
  if(p.activities?.length){const activities=document.createElement('div');activities.className='wrap';activities.innerHTML=programActivitiesHTML(p.activities);panels.announcements.appendChild(activities)}
  if(p.datesNote){const note=document.createElement('p');note.className='section-foot';note.textContent=p.datesNote;panels.announcements.querySelector('#program-dates').appendChild(note)}
  if(p.examGuide){const g=p.examGuide;panels.instructions.innerHTML=`<section class="section wrap exam-guide"><div class="guide-heading"><div class="eyebrow">استعد بثقة</div><h2>${esc(g.title)}</h2><p>${esc(g.intro)}</p></div><ol class="exam-guide-steps">${g.steps.map((step,i)=>`<li><span class="guide-step-number" aria-hidden="true">${nums(i+1).padStart(2,'٠')}</span><div class="guide-step-content"><h3>${esc(step.title)}</h3><ul>${step.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>${step.documents?.length?`<ul class="guide-documents">${step.documents.map(doc=>`<li>${icon('file')}<span>${esc(doc)}</span></li>`).join('')}</ul>`:''}</div></li>`).join('')}</ol><aside class="guide-accessibility"><h3>${esc(g.accessibility.title)}</h3><p>${esc(g.accessibility.text)}</p></aside><p class="source-note">${esc(g.source)}</p></section>`;}
