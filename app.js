@@ -13,7 +13,13 @@ const paths={
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 5 5 3-3 4 4"/>',
  copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>',
- arrow:'<path d="M19 12H5m6-6-6 6 6 6"/>'
+ arrow:'<path d="M19 12H5m6-6-6 6 6 6"/>',
+ palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+ scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+ masks:'<path d="M3 4h9v6a4.5 4.5 0 0 1-9 0V4Z"/><path d="M6 8h.01M9 8h.01M6 11.5c1 .8 2 .8 3 0"/><path d="M14 8h7v6a4.5 4.5 0 0 1-7.8 3"/><path d="M16 12h.01M19 12h.01M16 15.8c.8-.6 2.2-.6 3 0"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/>',
+ music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+ sport:'<circle cx="12" cy="12" r="9"/><path d="m12 7.5 4 2.9-1.5 4.7h-5L8 10.4l4-2.9ZM12 3v4.5M16 10.4l4.6-1.5M14.5 15.1l2.8 3.9M9.5 15.1l-2.8 3.9M8 10.4 3.4 8.9"/>'
 };
 const icon=name=>`<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.spark}</svg>`;
 const icons=new Proxy({}, {get:(_,key)=>icon(key)});
@@ -149,8 +155,37 @@ function galleryHTML(items,emptyTitle,emptyText){
  return items.length?items.map(item=>`<article class="showcase-card">${safeImage(item.imageUrl)?`<img src="${esc(safeImage(item.imageUrl))}" alt="${esc(item.caption||item.title||'مشاركة طلابية')}" loading="lazy">`:`<div class="showcase-placeholder" aria-hidden="true">${icon('image')}</div>`}<div class="showcase-body">${item.field?`<span class="program-tag">${esc(data.talentFields.find(f=>f.id===item.field)?.title||item.field)}</span>`:''}${item.title?`<h3>${esc(item.title)}</h3>`:''}${item.name?`<p class="participant-name">${esc(item.name)}${item.grade?' · '+esc(item.grade):''}</p>`:''}${item.description||item.caption?`<p>${esc(item.description||item.caption)}</p>`:''}${safeUrl(item.url)?`<a class="text-link" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">عرض المشاركة ↖</a>`:''}</div></article>`).join(''):`<div class="content-empty gallery-empty"><span aria-hidden="true">${icon('image')}</span><div><h3>${esc(emptyTitle)}</h3><p>${esc(emptyText)}</p></div></div>`;
 }
 function safeImage(u){if(typeof u!=='string'||!u.trim())return '';if(safeUrl(u))return safeUrl(u);return /^assets\/[a-zA-Z0-9_./-]+$/.test(u)&&!u.includes('..')?u:''}
+// Talent roster ("مبدعونا"): data lives in talents-roster.js; counts and stats are derived here.
+function rosterNameKey(n){return String(n).normalize('NFC').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
+function buildTalentRoster(roster){
+ const fields=(roster.fields||[]).filter(f=>f&&f.id&&f.title),known=new Set(fields.map(f=>f.id)),seen=new Map(),students=[];
+ (roster.students||[]).forEach(st=>{
+  const name=String(st?.name||'').replace(/\s+/g,' ').trim();if(!name)return;
+  const talents=[...new Set((st.talents||[]).filter(id=>{if(!known.has(id)){console.warn(`[talents-roster] مجال غير معروف "${id}" للاسم: ${name}`);return false}return true}))];
+  const key=rosterNameKey(name);
+  if(seen.has(key)){console.warn(`[talents-roster] اسم مكرر دُمجت مجالاته: ${name}`);const prev=seen.get(key);talents.forEach(t=>prev.talents.includes(t)||prev.talents.push(t));return}
+  const entry={name,talents};seen.set(key,entry);students.push(entry);
+ });
+ const byField=fields.map(f=>({...f,students:students.filter(s=>s.talents.includes(f.id))}));
+ return {fields:byField,students,stats:{students:students.filter(s=>s.talents.length).length,fields:fields.length,talents:students.reduce((n,s)=>n+s.talents.length,0),multi:students.filter(s=>s.talents.length>1).length}};
+}
+function initTalentRoster(){
+ const host=$('#talent-roster');if(!host)return;
+ if(!window.TALENT_ROSTER){host.hidden=true;return}
+ const r=buildTalentRoster(window.TALENT_ROSTER);
+ const statItems=[[r.stats.students,'إجمالي الطلبة'],[r.stats.fields,'مجالات المواهب'],[r.stats.talents,'المواهب المرصودة'],[r.stats.multi,'متعددو المواهب']];
+ $('#roster-stats').innerHTML=statItems.map(([n,l])=>`<div class="roster-stat"><strong>${nums(n)}</strong><span>${esc(l)}</span></div>`).join('');
+ let field=r.fields.some(f=>f.id===query.get('field'))?query.get('field'):'all';
+ const card=f=>`<article class="roster-card" id="roster-${esc(f.id)}" aria-labelledby="roster-title-${esc(f.id)}"><div class="roster-card-top"><span class="program-icon roster-icon" aria-hidden="true">${icon(f.icon)}</span><span class="roster-count" aria-label="عدد الطلبة ${nums(f.students.length)}"><b>${nums(f.students.length)}</b> ${f.students.length===1?'طالب/ة':'من الطلبة'}</span></div><span class="program-tag">${esc(f.tag||'')}</span><h3 id="roster-title-${esc(f.id)}">${esc(f.title)}</h3>${f.description?`<p>${esc(f.description)}</p>`:''}${f.students.length?`<ul class="roster-names">${f.students.map(s=>`<li${s.talents.length>1?' class="is-multi" title="متعدد المواهب"':''}>${esc(s.name)}${s.talents.length>1?'<span class="roster-multi-mark" aria-label="متعدد المواهب">✦</span>':''}</li>`).join('')}</ul>`:'<p class="roster-empty">تُضاف أسماء المبدعين في هذا المجال قريبًا.</p>'}</article>`;
+ function render(){
+  $('#roster-filters').innerHTML=[{id:'all',title:'جميع المجالات'},...r.fields].map(f=>`<button type="button" aria-pressed="${field===f.id}" data-roster-field="${esc(f.id)}">${esc(f.title)}${f.students?` <small>${nums(f.students.length)}</small>`:''}</button>`).join('');
+  $('#roster-grid').innerHTML=(field==='all'?r.fields:r.fields.filter(f=>f.id===field)).map(card).join('');
+  document.querySelectorAll('[data-roster-field]').forEach(b=>b.onclick=()=>{field=b.dataset.rosterField;render();document.querySelector(`[data-roster-field="${field}"]`).focus()});
+ }render();
+}
 function initTalents(){
  document.title=`المواهب الخاصة | ${data.school}`;$('#talents-intro').textContent=data.talentsIntro;
+ initTalentRoster();
  let field=data.talentFields.some(f=>f.id===query.get('field'))?query.get('field'):'all';
  function render(){
  $('#talent-filters').innerHTML=[{id:'all',title:'جميع المواهب'},...data.talentFields].map(f=>`<button type="button" aria-pressed="${field===f.id}" data-field="${esc(f.id)}">${esc(f.title)}</button>`).join('');
