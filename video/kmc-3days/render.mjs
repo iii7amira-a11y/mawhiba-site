@@ -3,7 +3,7 @@ import { createRequire } from 'module';
 import { spawn } from 'child_process';
 import path from 'path';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const FPS = 30, DUR = 40, OUT = process.argv[2] || 'kmc-3days.mp4';
+const FPS = 30, OUT = process.argv[2] || 'kmc-3days.mp4';
 const ff = spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error',
   '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
   '-i', 'music.wav', '-map', '0:v', '-map', '1:a',
@@ -14,7 +14,8 @@ const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto('file://' + path.resolve('index.html'));
 await p.evaluate(() => window.ready);
-const total = FPS * DUR;
+const DUR = await p.evaluate(() => window.DURATION);
+const total = Math.round(FPS * DUR);
 for (let f = 0; f < total; f++) {
   await p.evaluate(t => window.renderAt(t), f / FPS);
   const buf = await p.screenshot({ type: 'jpeg', quality: 95 });

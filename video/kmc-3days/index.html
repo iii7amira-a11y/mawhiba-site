@@ -31,8 +31,22 @@ canvas,svg.full{position:absolute;inset:0;width:1080px;height:1920px}
 #capsule{position:absolute;left:50%;top:1290px;transform:translateX(-50%);background:#fff;border-radius:999px;padding:20px 52px 24px;box-shadow:0 14px 30px rgba(199,160,187,.28);text-align:center;white-space:nowrap}
 #capsule .ar{font-family:Alexandria;font-weight:800;font-size:52px;color:var(--purple);line-height:1.3}
 #capsule .en{font-family:Alexandria;font-weight:700;font-size:28px;color:var(--mauve);letter-spacing:.06em;direction:ltr;margin-top:4px}
-#logoWrap{position:absolute;left:180px;top:520px;width:720px;height:600px}
-#logoWrap img{width:100%;height:100%;object-fit:contain}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/ibm-plex-arabic-700.ttf)}
+#hdrLogo{position:absolute;left:56px;top:132px;padding:14px 20px;background:#fff;border-radius:24px;border:1.5px solid var(--line);box-shadow:0 14px 30px rgba(20,8,26,.22)}
+#hdrLogo img{display:block;width:176px;height:auto}
+#hdrName{position:absolute;right:60px;top:176px;font-family:Plex;font-weight:600;font-size:30px;white-space:nowrap;display:flex;align-items:center;gap:14px}
+#hdrName i{display:block;width:28px;height:2px;background:var(--dusty)}
+#coda{position:absolute;inset:0;visibility:hidden;background:radial-gradient(900px 1100px at 50% 44%,#FFFFFF 0%,#FBF3F7 55%,#F9EEF4 100%)}
+#coda svg{position:absolute;inset:0;width:1080px;height:1920px}
+#mLogo{position:absolute;left:290px;top:560px;width:500px;height:500px;display:flex;align-items:center;justify-content:center}
+#mLogo img{max-width:100%;max-height:100%}
+#mWords{position:absolute;left:0;right:0;text-align:center;font-family:Plex;font-weight:700;white-space:nowrap}
+#mWords .a{color:#4B3057}#mWords .b{color:#A0709A}
+#mDiv{position:absolute;left:390px;width:300px;height:2px;background:#E2C6D8;top:1352px}
+.mName{position:absolute;top:1400px;width:400px;font-family:Plex;white-space:nowrap}
+.mName small{display:block;font-weight:500;font-size:26px;color:#6B4A78;line-height:1.5}
+.mName b{display:block;font-weight:700;font-size:36px;color:#4B3057;line-height:1.4}
+#mWhite{position:absolute;inset:0;background:#fff;opacity:0}
 </style>
 </head>
 <body>
@@ -167,14 +181,29 @@ canvas,svg.full{position:absolute;inset:0;width:1080px;height:1920px}
     <path d="M220 1180 H860" stroke="#E2C6D8" stroke-width="4" stroke-linecap="round"/>
   </svg>
 
-  <!-- logo -->
-  <svg class="full" id="logoRing" viewBox="0 0 1080 1920" style="opacity:0">
-    <defs><filter id="gL" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter></defs>
-    <circle id="logoHalo" cx="540" cy="820" r="360" fill="#FFFFFF" filter="url(#gL)" opacity=".0"/>
-    <circle id="ringL" cx="540" cy="820" r="380" fill="none" stroke="#D98DB8" stroke-width="3" stroke-linecap="round" transform="rotate(-90 540 820)"/>
-    <path id="hair" d="M440 1252 H640" stroke="#C7A0BB" stroke-width="3" stroke-linecap="round"/>
-  </svg>
-  <div id="logoWrap" style="opacity:0"><img src="school-logo.png" alt=""></div>
+
+  <!-- header: school logo (top-left) + school name (top-right) -->
+  <div id="hdrLogo"><img src="school-logo.png" alt=""></div>
+  <div id="hdrName"><span>ابتدائية مدرسة بنات الغد الأهلية</span><i></i></div>
+
+  <!-- Mawhiba logo ending (mawhiba-logo-ending spec) -->
+  <div id="coda">
+    <svg viewBox="0 0 1080 1920">
+      <defs><filter id="cg" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="36"/></filter></defs>
+      <circle id="cHalo" cx="540" cy="810" r="260" fill="#F4C3DD" filter="url(#cg)" opacity="0"/>
+      <line id="cLine" x1="540" y1="810" x2="540" y2="810" stroke="#C7A0BB" stroke-width="3" stroke-linecap="round"/>
+      <circle id="cRip1" cx="540" cy="810" r="0" fill="none" stroke="#D98DB8" stroke-width="2"/>
+      <circle id="cRip2" cx="540" cy="810" r="0" fill="none" stroke="#D98DB8" stroke-width="1.5"/>
+      <circle id="cDot" cx="540" cy="810" r="0" fill="#D98DB8"/>
+      <circle id="cRing" cx="540" cy="810" r="300" fill="none" stroke="#E2C6D8" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 540 810)"/>
+    </svg>
+    <div id="mLogo"><img id="mImg" alt=""></div>
+    <div id="mWords"><span class="a">موهبة</span> <span class="b">تنمو</span></div>
+    <div id="mDiv"></div>
+    <div class="mName" id="nR" style="right:120px;text-align:right"><small>منسقة موهبة</small><b>أميرة العنيزة</b></div>
+    <div class="mName" id="nL" style="left:120px;text-align:left"><small>مديرة المدرسة</small><b>عبير خالد</b></div>
+    <div id="mWhite"></div>
+  </div>
 
   <!-- text -->
   <div id="texts"></div>
@@ -200,9 +229,9 @@ const T=[
  ["في العام الماضي…",780,62,"dp",0.7,4.0,{}],
  ["آلاف العقول خاضت التحدي.",890,84,"d",1.7,4.1,{}],
 
- ["لحظات من التفكير…",300,58,"d",4.6,9.2,{}],
- ["خطوات من الطموح…",392,58,"d",6.2,9.25,{}],
- ["وإنجازات [[تستحق الاحتفاء.]]",484,58,"d",7.8,9.3,{hl:"dp"}],
+ ["لحظات من التفكير…",340,58,"d",4.6,9.2,{}],
+ ["خطوات من الطموح…",432,58,"d",6.2,9.25,{}],
+ ["وإنجازات [[تستحق الاحتفاء.]]",524,58,"d",7.8,9.3,{hl:"dp"}],
 
  ["لم تبدأ تلك الإنجازات",420,64,"d",9.9,11.8,{}],
  ["على منصات التكريم…",516,64,"dp",10.5,11.85,{}],
@@ -226,7 +255,6 @@ const T=[
  ["نفتح لهم أبواب الفرص اليوم…",1300,58,"p",33.3,36.0,{}],
  ["لنحتفي [[بإنجازاتهم غدًا.]]",1410,74,"p",34.6,36.1,{hl:"m"}],
 
- ["ابتدائية مدرسة بنات الغد الأهلية",1290,48,"p",37.7,99,{}],
 ];
 const host=$('#texts');
 const blocks=T.map(([txt,y,size,cls,tin,tout,o])=>{
@@ -517,34 +545,78 @@ function drawDoors(t){
   prep($('#frame'));draw($('#frame'),eIO(seg(t,32.95,33.7)));
 }
 
-/* ---------- school logo ---------- */
-prep($('#ringL'));
-function drawLogo(t){
-  const svg=$('#logoRing'),w=$('#logoWrap');
-  if(t<36.1){svg.style.opacity=0;w.style.opacity=0;return;}
-  svg.style.opacity=1;
-  const ring=eIO(seg(t,36.2,37.1)),ringOut=eIO(seg(t,37.5,38.3));
-  draw($('#ringL'),ring);$('#ringL').setAttribute('opacity',1-ringOut);
-  $('#ringL').setAttribute('r',380+60*ringOut);
-  const rev=eIO(seg(t,36.6,37.7));
-  w.style.opacity=seg(t,36.6,36.9);
-  w.style.clipPath=`circle(${rev*75}% at 50% 50%)`;
-  const sc=1.1-0.1*eOut(seg(t,36.6,38.2))+0.006*Math.sin((t-38)*2)*seg(t,38,39);
-  w.style.transform=`scale(${sc})`;
-  w.style.filter=rev<1?`blur(${(1-rev)*8}px)`:'none';
-  $('#logoHalo').setAttribute('opacity',0.9*seg(t,36.8,37.8));
-  prep($('#hair'));draw($('#hair'),eIO(seg(t,37.4,38.0)));
+
+/* ---------- master ---------- */
+/* ---------- header ---------- */
+function drawHeader(t,T){
+  const a=eOut(seg(t,0.2,1.0))*(1-eIO(seg(T,C0,C0+0.6)));
+  const hl=$('#hdrLogo'),hn=$('#hdrName');
+  hl.style.opacity=a;hn.style.opacity=a;
+  hl.style.transform=`translateY(${(1-eOut(seg(t,0.2,1.0)))*-16}px)`;
+  const lp=eIO(seg(t,14.3,15.0));   // follows the light wipe
+  hn.style.color=lp>0.5?'#4B3057':'#F4C3DD';
+  hn.querySelector('i').style.background=lp>0.5?'#C7A0BB':'rgba(244,195,221,.6)';
+}
+
+/* ---------- Mawhiba logo ending: 8s ---------- */
+let HAS_M=false;
+function drawCoda(c){
+  const el=$('#coda');
+  if(c<0){el.style.visibility='hidden';return;}
+  el.style.visibility='visible';
+  el.style.opacity=seg(c,0,0.5);
+  // 1) thin line draws, then shrinks into a pink dot with a soft ripple
+  const ln=eIO(seg(c,0.2,1.1)),sh=eIO(seg(c,1.1,1.6));
+  const half=260*ln*(1-sh);
+  $('#cLine').setAttribute('x1',540-half);$('#cLine').setAttribute('x2',540+half);
+  $('#cLine').setAttribute('opacity',ln>0&&sh<1?1:0);
+  const dot=eOut(seg(c,1.35,1.7))*(1-eIO(seg(c,2.3,2.8)));
+  $('#cDot').setAttribute('r',9*dot);
+  [['#cRip1',1.5],['#cRip2',1.75]].forEach(([s,a])=>{const q=seg(c,a,a+1.3);$(s).setAttribute('r',20+180*eOut(q));$(s).setAttribute('opacity',(1-q)*0.7*(q>0));});
+  // 2) logo: soft round mask — sides, then bottom, then top; ring draws around it
+  const rx=eIO(seg(c,1.8,2.4)), ry=eIO(seg(c,2.1,3.0)), cy=lerp(68,50,eIO(seg(c,2.3,3.1)));
+  const ring=eIO(seg(c,1.9,3.0));draw($('#cRing'),ring);
+  // 3) alive: breathe, float, quiet glow
+  const live=seg(c,3.0,3.6);
+  const br=1+0.012*Math.sin((c-3)*2.2)*live, fl=-5*Math.sin((c-3)*1.6)*live;
+  // 5) cinematic close: pulled to centre, fades to white
+  const close=eIO(seg(c,6.5,7.6));
+  const pull=1-0.08*close;
+  const lg=$('#mLogo');
+  lg.style.webkitMaskImage=`radial-gradient(ellipse ${10+110*rx}% ${8+112*ry}% at 50% ${cy}%,#000 62%,transparent 78%)`;
+  lg.style.opacity=seg(c,1.8,2.0);
+  lg.style.transform=`translateY(${fl+close*30}px) scale(${br*pull})`;
+  $('#cHalo').setAttribute('opacity',(0.25+0.08*Math.sin(c*2))*seg(c,2.4,3.4));
+  $('#cRing').setAttribute('transform',`rotate(-90 540 810) translate(0 ${fl})`);
+  // 4) words under the logo, divider, small names
+  const W=$('#mWords');const wq=eOut(seg(c,3.1,3.9));
+  W.style.top=(HAS_M?1176:740)+'px';W.style.fontSize=(HAS_M?84:120)+'px';
+  W.style.opacity=wq;W.style.transform=`translateY(${(1-wq)*24-close*40}px)`;W.style.filter=wq<1?`blur(${(1-wq)*8}px)`:'none';
+  const dq=eIO(seg(c,3.7,4.3));$('#mDiv').style.transform=`scaleX(${dq})`;$('#mDiv').style.opacity=dq*(1-close);
+  [['#nR',4.1],['#nL',4.35]].forEach(([s,a])=>{const q=eOut(seg(c,a,a+0.8));$(s).style.opacity=q*(1-close);$(s).style.transform=`translateY(${(1-q)*18}px)`;});
+  $('#mWhite').style.opacity=eIO(seg(c,7.0,7.9));
 }
 
 /* ---------- master ---------- */
-window.renderAt=async function(t){
-  drawDots(t);await drawCards(t);drawPodium(t);drawLight(t);drawRings(t);drawGraph(t);drawPoly(t);drawDoors(t);drawLogo(t);drawText(t);
+const K=1.35;           // slower pacing for readability
+const C0=48.6;          // Mawhiba ending starts (overlaps the doors fade-out)
+window.renderAt=async function(T){
+  const t=Math.min(T/K,37.0);
+  drawDots(t);await drawCards(t);drawPodium(t);drawLight(t);drawRings(t);drawGraph(t);drawPoly(t);drawDoors(t);drawText(t);
+  drawHeader(t,T);drawCoda(T-C0);
   return true;
 };
-window.DURATION=40;
-window.ready=(async()=>{await document.fonts.ready;for(const b of blocks){let fs=parseFloat(b.d.style.fontSize);const y=parseFloat(b.d.style.top)+fs*0.65;const wid=()=>{const r=document.createRange();r.selectNodeContents(b.d);return r.getBoundingClientRect().width;};while(wid()>950&&fs>30){fs-=2;b.d.style.fontSize=fs+'px';b.d.style.top=(y-fs*0.65)+'px';}}await Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;})));await window.renderAt(0);return true;})();
+window.DURATION=C0+8;
+window.ready=(async()=>{
+  const im=$('#mImg');
+  for(const src of ['mawhiba/mawhiba.svg','mawhiba/mawhiba.png']){
+    const ok=await new Promise(r=>{im.onload=()=>r(true);im.onerror=()=>r(false);im.src=src;});
+    if(ok){HAS_M=true;break;}
+  }
+  if(!HAS_M){im.removeAttribute('src');im.style.display='none';}
+  await document.fonts.ready;for(const b of blocks){let fs=parseFloat(b.d.style.fontSize);const y=parseFloat(b.d.style.top)+fs*0.65;const wid=()=>{const r=document.createRange();r.selectNodeContents(b.d);return r.getBoundingClientRect().width;};while(wid()>950&&fs>30){fs-=2;b.d.style.fontSize=fs+'px';b.d.style.top=(y-fs*0.65)+'px';}}await Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;})));await window.renderAt(0);return true;})();
 // live preview: open index.html?play
-if(location.search.includes('play')){const t0=performance.now();const loop=async()=>{const t=((performance.now()-t0)/1000)%40;await window.renderAt(t);requestAnimationFrame(loop);};window.ready.then(loop);}
+if(location.search.includes('play')){const t0=performance.now();const loop=async()=>{const t=((performance.now()-t0)/1000)%window.DURATION;await window.renderAt(t);requestAnimationFrame(loop);};window.ready.then(loop);}
 </script>
 </body>
 </html>

@@ -1,18 +1,20 @@
 # Original cinematic score for the KMC "3 days" film (synthesised, no samples, no licensing).
 import numpy as np, wave
-SR=44100; DUR=40.0; N=int(SR*DUR)
+K=1.35; C0=48.6
+SR=44100; DUR=C0+8.0; N=int(SR*DUR)
 L=np.zeros(N); R=np.zeros(N)
 rng=np.random.default_rng(3)
 def mf(m): return 440*2**((m-69)/12)
-def add(sig,t0,pan=0.0,gain=1.0):
-    i=int(t0*SR); j=min(N,i+len(sig)); s=sig[:j-i]*gain
+def add(sig,t0,pan=0.0,gain=1.0,raw=False):
+    i=int((t0 if raw else t0*K)*SR); j=min(N,i+len(sig)); s=sig[:j-i]*gain
     L[i:j]+=s*np.sqrt((1-pan)/2); R[i:j]+=s*np.sqrt((1+pan)/2)
 def env(n,a,r,sus=1.0):
     e=np.ones(n)*sus; A=int(a*SR); Rr=int(r*SR)
     e[:A]=np.linspace(0,sus,A)**1.5 if A>0 else e[:A]
     if Rr>0: e[-Rr:]*=np.linspace(1,0,Rr)**2
     return e
-def pad(midis,t0,dur,amp=0.05,bright=4.0,a=1.4,r=1.8):
+def pad(midis,t0,dur,amp=0.05,bright=4.0,a=1.4,r=1.8,raw=False):
+    dur=dur if raw else dur*K
     n=int((dur+r)*SR); t=np.arange(n)/SR; out=np.zeros(n)
     for m in midis:
         f=mf(m)
@@ -25,27 +27,27 @@ def pad(midis,t0,dur,amp=0.05,bright=4.0,a=1.4,r=1.8):
     # slow tremolo for life
     out*=1+0.08*np.sin(2*np.pi*0.23*t)
     return out
-def piano(m,t0,vel=0.25,pan=0.0,dec=1.0):
+def piano(m,t0,vel=0.25,pan=0.0,dec=1.0,raw=False):
     f=mf(m); n=int(4.5*SR); t=np.arange(n)/SR; s=np.zeros(n)
     for k in range(1,7):
         fk=f*k*np.sqrt(1+0.0004*k*k)
         s+=np.sin(2*np.pi*fk*t)*(1/k**1.4)*np.exp(-t*(0.9+k*0.7)/dec)
     s*=np.minimum(1,t/0.004)
-    add(s*vel,t0,pan)
-def bell(m,t0,vel=0.18,pan=0.0):
+    add(s*vel,t0,pan,raw=raw)
+def bell(m,t0,vel=0.18,pan=0.0,raw=False):
     f=mf(m); n=int(5*SR); t=np.arange(n)/SR
     s=(np.sin(2*np.pi*f*t)+0.5*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*2)+0.3*np.sin(2*np.pi*f*5.4*t)*np.exp(-t*4))*np.exp(-t*0.9)
-    s*=np.minimum(1,t/0.002); add(s*vel,t0,pan)
-def boom(t0,amp=0.9,f0=70,f1=34,dur=3.0):
+    s*=np.minimum(1,t/0.002); add(s*vel,t0,pan,raw=raw)
+def boom(t0,amp=0.9,f0=70,f1=34,dur=3.0,raw=False):
     n=int(dur*SR); t=np.arange(n)/SR
     f=f1+(f0-f1)*np.exp(-t*5); ph=2*np.pi*np.cumsum(f)/SR
     s=np.sin(ph)*np.exp(-t*1.4)*np.minimum(1,t/0.006)
     nz=rng.standard_normal(n); nz=np.convolve(nz,np.ones(40)/40,'same')*np.exp(-t*9)*0.5
-    add((s+nz)*amp,t0)
+    add((s+nz)*amp,t0,raw=raw)
 def heartbeat(t0,amp=0.5):
     for d,a in ((0,1.0),(0.24,0.6)): boom(t0+d,amp*a,f0=58,f1=40,dur=0.9)
 def riser(t0,t1,amp=0.12,f0=200,f1=2400):
-    n=int((t1-t0)*SR); t=np.arange(n)/SR; p=t/(t1-t0)
+    n=int((t1-t0)*K*SR); t=np.arange(n)/SR; p=t/((t1-t0)*K)
     nz=rng.standard_normal(n)
     # crude rising "filter": mix of smoothed noise with shrinking window
     out=np.zeros(n); seg=4096
@@ -56,8 +58,8 @@ def riser(t0,t1,amp=0.12,f0=200,f1=2400):
     s=(out+tone)*(p**2.2)*amp; s[-200:]*=np.linspace(1,0,200)
     add(s,t0)
 def reverse_swell(t_hit,dur=1.6,amp=0.18,midis=(65,69,72)):
-    p=pad(midis,0,dur,amp=amp,bright=6,a=0.01,r=0.01)[:int(dur*SR)]
-    p*=np.linspace(0,1,len(p))**3; add(p,t_hit-dur)
+    p=pad(midis,0,dur,amp=amp,bright=6,a=0.01,r=0.01,raw=True)[:int(dur*SR)]
+    p*=np.linspace(0,1,len(p))**3; add(p,t_hit-dur/K)
 
 # ---------- Part 1: the night (past) — D minor ----------
 D1=[(0,[38,50,57,62,65]),(3.5,[34,46,58,62,65]),(7.0,[31,43,58,62,67]),(10.5,[33,45,57,61,64])]
@@ -98,11 +100,13 @@ mel3=[(30.4,77),(30.8,81),(31.2,84),(31.8,82),(32.6,79),(33.2,81),(33.8,77),(34.
 for i,(t,m) in enumerate(mel3): piano(m,t,0.2,pan=0.3*np.sin(i))
 for i in range(int((36.0-30.2)/beat)): boom(30.2+i*beat,0.22,f0=60,f1=42,dur=0.8)
 
-# ---------- Coda: school logo ----------
-add(pad([41,53,60,65,69,72,77],36.2,3.8,amp=0.15,bright=4.5,a=0.8,r=2.2),36.2)
-for t,m,v in ((36.6,77,0.22),(36.9,81,0.18),(37.2,84,0.18),(37.6,89,0.2)): bell(m,t,v*0.9,pan=0.2); piano(m-12,t,0.12)
-boom(36.55,0.35,f0=80,f1=40,dur=2.5)
-
+# ---------- Coda: Mawhiba logo ending (calm note as the logo appears, ~1s in) ----------
+add(pad([41,53,60,65,69,72],C0-0.4,8.2,amp=0.13,bright=3.2,a=1.2,r=2.6,raw=True),C0-0.4,raw=True)
+bell(84,C0+1.4,0.10,0.0,raw=True)                  # the line collapses into the dot
+for d,m,v,pn in ((1.9,77,0.20,-0.2),(2.25,81,0.16,0.2),(2.6,84,0.16,0.0),(3.2,89,0.15,0.1)):
+    bell(m,C0+d,v,pn,raw=True); piano(m-12,C0+d,0.10,raw=True)
+boom(C0+1.85,0.28,f0=80,f1=40,dur=2.5,raw=True)
+for d,m in ((4.2,72),(4.6,77),(5.2,81)): piano(m,C0+d,0.09,raw=True)
 # ---------- reverb + master ----------
 irn=int(3.2*SR); ti=np.arange(irn)/SR
 def conv(x,ir):
