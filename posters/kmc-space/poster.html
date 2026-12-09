@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>KMC | مساحة لإنجاز قادم</title>
+<style>
+@font-face{font-family:Alexandria;font-weight:600;src:url(fonts/alexandria-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2026}
+@font-face{font-family:Alexandria;font-weight:700;src:url(fonts/alexandria-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2026}
+@font-face{font-family:Alexandria;font-weight:800;src:url(fonts/alexandria-arabic-800-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2026}
+@font-face{font-family:Alexandria;font-weight:700;src:url(fonts/alexandria-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013,U+2014,U+2211,U+221A,U+221E,U+03C0}
+@font-face{font-family:Alexandria;font-weight:800;src:url(fonts/alexandria-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013,U+2014}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-arabic-500.ttf)}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-arabic-600.ttf)}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/ibm-plex-arabic-700.ttf)}
+:root{--ground:#F9EEF4;--tile:#F3DDE9;--line:#E2C6D8;--dusty:#C7A0BB;--glow:#D98DB8;--blush:#F4C3DD;--mauve:#A0709A;--muted:#6B4A78;--purple:#4B3057;--ink:#2E1D38}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A4;margin:0}
+html,body{background:var(--ground)}
+#page{position:relative;overflow:hidden;background:var(--ground)}
+#art{position:absolute;inset:0}
+.abs{position:absolute}
+.hdr-name{font-family:Plex;font-weight:500;color:var(--muted);display:flex;align-items:center;white-space:nowrap}
+.hdr-name i{display:block;height:2px;background:var(--dusty)}
+.h1{font-family:Alexandria;font-weight:800;color:var(--purple);line-height:1.3;white-space:nowrap}
+.h2{font-family:Alexandria;font-weight:700;color:var(--muted);line-height:1.5;white-space:nowrap}
+.h2 em{font-style:normal;color:var(--mauve)}
+.pill{background:var(--purple);color:#fff;font-family:Alexandria;font-weight:700;border-radius:999px;white-space:nowrap;box-shadow:0 22px 44px rgba(75,48,87,.30);display:flex;align-items:center}
+.pill b{display:inline-block;border-radius:999px;background:var(--blush);color:var(--purple);font-weight:800;line-height:1}
+.comp{font-family:Alexandria;font-weight:800;color:var(--purple);line-height:1.3;white-space:nowrap}
+.kmc{font-family:Alexandria;font-weight:700;color:var(--mauve);letter-spacing:.14em;white-space:nowrap}
+.msg{font-family:Plex;font-weight:500;color:var(--muted);line-height:1.6;white-space:nowrap}
+.name small{display:flex;align-items:center;font-family:Plex;font-weight:500;color:var(--muted);white-space:nowrap}
+.name small i{display:block;height:2px;background:var(--dusty)}
+.name b{display:block;font-family:Alexandria;font-weight:700;color:var(--purple);white-space:nowrap;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="page"><svg id="art"></svg><div id="ui"></div></div>
+<script>
+const V=(new URLSearchParams(location.search).get('v')||'a4');
+const NS='http://www.w3.org/2000/svg';
+/* ---------- two independent compositions ---------- */
+const L={
+ a4:{W:794,H:1123,
+   logo:{x:44,y:40,h:66}, name:{right:48,y:62,fs:15,dash:26,gap:10},
+   h1:{y:146,fs:54,align:'center'}, h2:{y:222,fs:23,align:'center'},
+   glyph:{fs:440,cx:452,cy:520}, pitch:9.5, maxR:3.9,
+   cloud:{cx:430,cy:520,rx:330,ry:250},
+   pill:{y:790,fs:21,align:'center'},
+   comp:{y:866,fs:32,align:'center'}, kmc:{y:912,fs:13,align:'center'},
+   msg:{y:960,fs:17,align:'center'},
+   names:{y:1032,side:52,lfs:13,nfs:20},
+   rings:[[794+20,250,150],[-30,1000,120]], stars:[[690,330,8],[110,700,7]]},
+ story:{W:1080,H:1920,
+   logo:{x:64,y:140,h:96}, name:{right:70,y:176,fs:24,dash:34,gap:14},
+   h1:{y:330,fs:88,align:'right',right:80}, h2:{y:444,fs:38,align:'right',right:80},
+   glyph:{fs:700,cx:580,cy:880}, pitch:13, maxR:5.4,
+   cloud:{cx:600,cy:900,rx:520,ry:420},
+   pill:{y:1290,fs:34,align:'right',right:80},
+   comp:{y:1404,fs:56,align:'right',right:80}, kmc:{y:1478,fs:21,align:'right',right:82},
+   msg:{y:1548,fs:30,align:'right',right:80},
+   names:{y:1628,side:80,lfs:22,nfs:32},
+   rings:[[-40,560,210],[1150,1960,170]], stars:[[930,600,12],[150,1250,10]]}
+}[V];
+const page=document.getElementById('page'),ui=document.getElementById('ui'),svg=document.getElementById('art');
+page.style.width=L.W+'px';page.style.height=L.H+'px';
+svg.setAttribute('viewBox',`0 0 ${L.W} ${L.H}`);svg.setAttribute('width',L.W);svg.setAttribute('height',L.H);
+const el=(tag,attrs,parent=svg)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;};
+const div=(cls,html,css)=>{const d=document.createElement('div');d.className='abs '+cls;d.innerHTML=html;Object.assign(d.style,css);ui.appendChild(d);return d;};
+function place(d,cfg,fs){ // vertical centre at cfg.y; horizontal by align
+  d.style.fontSize=fs+'px';
+  const h=d.offsetHeight;d.style.top=(cfg.y-h/2)+'px';
+  if(cfg.align==='center'){d.style.left='0';d.style.right='0';d.style.textAlign='center';if(d.classList.contains('pill')){d.style.left='50%';d.style.right='auto';d.style.transform='translateX(-50%)';}}
+  else{d.style.right=cfg.right+'px';d.style.textAlign='right';}
+}
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+
+async function build(){
+  await document.fonts.load('800 100px Alexandria','٣');
+  await document.fonts.load('700 20px Alexandria','KMC أيام');
+  await document.fonts.ready;
+  const defs=el('defs',{});
+  defs.innerHTML=`<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${V==='a4'?10:16}"/></filter>
+  <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${V==='a4'?9:14}"/></filter>`;
+
+  /* corner rings + small four-point stars (brand decor) */
+  for(const [x,y,r] of L.rings){el('circle',{cx:x,cy:y,r,fill:'none',stroke:'#E2C6D8','stroke-width':1.5});el('circle',{cx:x,cy:y,r:r*1.32,fill:'none',stroke:'#E2C6D8','stroke-width':1.5,opacity:.6});}
+  const star=(x,y,s,fill='#D98DB8')=>el('path',{d:`M${x} ${y-s} C${x+s*.15} ${y-s*.3} ${x+s*.3} ${y-s*.15} ${x+s} ${y} C${x+s*.3} ${y+s*.15} ${x+s*.15} ${y+s*.3} ${x} ${y+s} C${x-s*.15} ${y+s*.3} ${x-s*.3} ${y+s*.15} ${x-s} ${y} C${x-s*.3} ${y-s*.15} ${x-s*.15} ${y-s*.3} ${x} ${y-s}Z`,fill});
+  for(const [x,y,s] of L.stars)star(x,y,s);
+
+  /* ---- «٠٣»: ٠ is the starting point, ٣ is a space kept open ---- */
+  const G=L.glyph;const c=document.createElement('canvas');c.width=L.W;c.height=L.H;const cx=c.getContext('2d');
+  cx.font=`800 ${G.fs}px Alexandria`;cx.direction='ltr';cx.textAlign='left';cx.textBaseline='alphabetic';
+  const mAll=cx.measureText('٠٣'), m0=cx.measureText('٠'), m3=cx.measureText('٣');
+  const aw=mAll.actualBoundingBoxLeft+mAll.actualBoundingBoxRight, ah=mAll.actualBoundingBoxAscent+mAll.actualBoundingBoxDescent;
+  const ox0=G.cx-aw/2+mAll.actualBoundingBoxLeft, base=G.cy-ah/2+mAll.actualBoundingBoxAscent;
+  const x3=ox0+m0.width;                       // ٣ starts after the advance of ٠ (digits run LTR)
+  cx.fillStyle='#000';cx.fillText('٣',x3,base);
+  const img=cx.getImageData(0,0,L.W,L.H).data;
+  const inG=(x,y)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=L.W||y>=L.H)return false;return img[(y*L.W+x)*4+3]>110;};
+  const b3={x0:x3-m3.actualBoundingBoxLeft,x1:x3+m3.actualBoundingBoxRight,y0:base-m3.actualBoundingBoxAscent,y1:base+m3.actualBoundingBoxDescent};
+  const bw=b3.x1-b3.x0,bh=b3.y1-b3.y0;
+
+  /* halftone field: dots grow toward the edge of the space and dissolve outward */
+  const P=L.pitch,cols=Math.ceil(L.W/P)+2,rows=Math.ceil(L.H/P)+2;
+  const inside=[];for(let j=0;j<rows;j++){inside[j]=[];for(let i=0;i<cols;i++)inside[j][i]=inG(i*P,j*P);}
+  const edge=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)if(inside[j][i]&&((inside[j-1]&&!inside[j-1][i])||(inside[j+1]&&!inside[j+1][i])||!inside[j][i-1]||!inside[j][i+1]))edge.push([i*P,j*P]);
+  const R=16; // cells
+  const g=el('g',{});
+  const C={cx:(b3.x0+b3.x1)/2-bw*0.12,cy:(b3.y0+b3.y1)/2,rx:bw*0.98,ry:bh*0.8};
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    if(inside[j][i])continue;
+    const x=i*P,y=j*P;
+    let dmin=1e9;for(const [ex,ey] of edge){const dx=ex-x,dy=ey-y;if(Math.abs(dx)>R*P||Math.abs(dy)>R*P)continue;const d=dx*dx+dy*dy;if(d<dmin)dmin=d;}
+    const dE=Math.sqrt(dmin)/P;                       // distance to the space, in cells
+    const dc=Math.hypot((x-C.cx)/C.rx,(y-C.cy)/C.ry);
+    const field=1-sm(0.55,1.05,dc);
+    const near=Math.exp(-dE/6.5);
+    let r=L.maxR*(0.3*field+0.7*near)*field**0.35*(0.85+0.3*rnd());
+    if(dE>R)r=L.maxR*0.3*field*(0.7+0.6*rnd());
+    if(r<0.55)continue;
+    const fill=dE<1.6?'#4B3057':dE<4?'#A0709A':dE<8?'#C7A0BB':'#E2C6D8';
+    el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(2),fill},g);
+  }
+  /* light inside the space */
+  const sp=el('text',{x:x3,y:base,'font-family':'Alexandria','font-weight':800,'font-size':G.fs,fill:'#FFFFFF',direction:'ltr'});sp.textContent='٣';
+  el('ellipse',{cx:(b3.x0+b3.x1)/2,cy:b3.y1-bh*0.16,rx:bw*0.36,ry:bh*0.17,fill:'#F4C3DD',opacity:.6,filter:'url(#soft)'});
+  /* ٠ — the beginning: a glowing point where the zero sits */
+  const zm=cx.measureText('٠');
+  const Zx=ox0-zm.actualBoundingBoxLeft+(zm.actualBoundingBoxLeft+zm.actualBoundingBoxRight)/2;
+  const Zy=base-(zm.actualBoundingBoxAscent-zm.actualBoundingBoxDescent)/2;
+  const Zr=G.fs*0.05;
+  el('circle',{cx:Zx,cy:Zy,r:Zr*3.2,fill:'#D98DB8',opacity:.4,filter:'url(#glow)'});
+  el('circle',{cx:Zx,cy:Zy,r:Zr*2.1,fill:'none',stroke:'#D98DB8','stroke-width':V==='a4'?1.5:2,opacity:.8});
+  el('circle',{cx:Zx,cy:Zy,r:Zr,fill:'#4B3057'});
+  /* first steps from the beginning into the space */
+  const tx=b3.x0+bw*0.40, ty=b3.y1-bh*0.14;
+  el('path',{d:`M${Zx} ${Zy+Zr*2.6} C ${Zx} ${ty}, ${Zx+(tx-Zx)*0.35} ${ty}, ${tx-bw*0.06} ${ty}`,fill:'none',stroke:'#A0709A','stroke-width':V==='a4'?2.2:3.2,'stroke-linecap':'round','stroke-dasharray':V==='a4'?'0.1 8':'0.1 12'});
+  star(tx,ty,V==='a4'?13:20,'#D98DB8');
+
+  /* ---------- typography & identity ---------- */
+  const lg=document.createElement('img');lg.src='school-logo.png';lg.className='abs';Object.assign(lg.style,{left:L.logo.x+'px',top:L.logo.y+'px',height:L.logo.h+'px'});ui.appendChild(lg);
+  const hn=div('hdr-name',`<span>ابتدائية مدرسة بنات الغد الأهلية</span>`,{right:L.name.right+'px',fontSize:L.name.fs+'px'});
+  const dash=document.createElement('i');dash.style.width=L.name.dash+'px';dash.style.marginRight=L.name.gap+'px';hn.appendChild(dash);
+  hn.style.top=(L.name.y-hn.offsetHeight/2)+'px';
+  place(div('h1','لكل إنجاز بداية…',{}),L.h1,L.h1.fs);
+  place(div('h2','ولكل موهبة <em>فرصة</em> تستحق أن تُمنح.',{}),L.h2,L.h2.fs);
+  const pf=L.pill.fs;
+  const pill=div('pill',`<span>أيام حتى إغلاق التسجيل</span>`,{padding:`${pf*.62}px ${pf*1.4}px ${pf*.72}px`});
+  place(pill,L.pill,pf);
+  place(div('comp','مسابقة كاوست للرياضيات',{}),L.comp,L.comp.fs);
+  place(div('kmc','<span dir="ltr" style="display:inline-block">KAUST MATH COMPETITION | KMC</span>',{}),L.kmc,L.kmc.fs);
+  place(div('msg','لأننا نرى في طلبتنا إمكانات تستحق أن تُكتشف.',{}),L.msg,L.msg.fs);
+  const N=L.names;
+  const mk=(label,name,side)=>{const d=div('name',`<small>${side==='right'?'':''}<span>${label}</span></small><b>${name}</b>`,{top:N.y+'px',[side]:N.side+'px',textAlign:side});
+    const sm_=d.querySelector('small');sm_.style.fontSize=N.lfs+'px';sm_.style.justifyContent=side==='right'?'flex-start':'flex-end';
+    const i=document.createElement('i');i.style.width=N.lfs*1.8+'px';i.style[side==='right'?'marginRight':'marginLeft']='0';
+    if(side==='right'){sm_.prepend(i);i.style.marginLeft=N.lfs*.6+'px';}else{sm_.prepend(i);i.style.marginLeft=N.lfs*.6+'px';sm_.style.flexDirection='row';}
+    d.querySelector('b').style.fontSize=N.nfs+'px';return d;};
+  mk('منسقة موهبة','أميرة العنيزة','right');
+  mk('مديرة المدرسة','عبير خالد','left');
+  window.layoutDone=true;
+}
+window.ready=build();
+</script>
+</body>
+</html>
