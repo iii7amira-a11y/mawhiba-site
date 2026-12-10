@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>KMC | يومان حتى إغلاق التسجيل</title>
+<style>
+@font-face{font-family:Alexandria;font-weight:700;src:url(fonts/alexandria-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2026}
+@font-face{font-family:Alexandria;font-weight:800;src:url(fonts/alexandria-arabic-800-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2026}
+@font-face{font-family:Alexandria;font-weight:700;src:url(fonts/alexandria-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013,U+2014}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-arabic-500.ttf)}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-arabic-600.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A4;margin:0}
+html,body{background:#F9EEF4}
+#page{position:relative;overflow:hidden;background:#F9EEF4}
+svg#art{position:absolute;inset:0}
+.t{position:absolute;white-space:nowrap}
+.hdr{font-family:Plex;font-weight:500;color:#6B4A78;display:flex;align-items:center}
+.hdr i{display:block;height:2px;background:#C7A0BB}
+.h1{font-family:Alexandria;font-weight:800;color:#4B3057;line-height:1.3}
+.h2{font-family:Alexandria;font-weight:700;color:#6B4A78;line-height:1.5}
+.h2 em{font-style:normal;color:#A0709A}
+.days{font-family:Alexandria;font-weight:800;color:#FFFFFF;line-height:1.25}
+.until{font-family:Alexandria;font-weight:700;color:#F4C3DD;line-height:1.4}
+.comp{font-family:Alexandria;font-weight:800;color:#FFFFFF;line-height:1.3}
+.kmc{font-family:Alexandria;font-weight:700;color:#F4C3DD;letter-spacing:.14em}
+.msg{font-family:Plex;font-weight:500;color:#F3DDE9;line-height:1.6}
+.nm small{display:block;font-family:Plex;font-weight:500;color:#F4C3DD;line-height:1.5}
+.nm b{display:block;font-family:Alexandria;font-weight:700;color:#FFFFFF;line-height:1.35}
+</style>
+</head>
+<body>
+<div id="page"><svg id="art" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'a4';
+const NS='http://www.w3.org/2000/svg';
+/* Two independent compositions.
+   A4: asymmetric — the cut-out ٢ sits left in the card, the count reads beside it.
+   Story: vertical and centred — a tall card, the ٢ as a tall window at its heart. */
+const L={
+a4:{W:794,H:1123,
+  logo:{x:44,y:40,h:66}, hdr:{right:48,y:62,fs:15,dash:26},
+  h1:{right:56,y:176,fs:52}, h2:{right:56,y:240,fs:22},
+  card:{x:40,y:302,w:714,h:781,r:32,grid:31},
+  two:{fs:500,cx:268,cy:548},
+  days:{right:96,y:500,fs:58}, until:{right:96,y:568,fs:22},
+  rule:{x0:96,x1:698,y:796},
+  comp:{right:96,y:850,fs:32}, kmc:{right:97,y:896,fs:13}, msg:{right:96,y:944,fs:17},
+  names:{y:1012,side:96,lfs:13,nfs:20},
+  rings:[[796,250,128],[-6,250,92]], stars:[[350,150,9],[700,300,0]]},
+story:{W:1080,H:1920,
+  logo:{x:64,y:140,h:96}, hdr:{right:70,y:178,fs:24,dash:34},
+  h1:{center:1,y:330,fs:86}, h2:{center:1,y:436,fs:38},
+  card:{x:64,y:540,w:952,h:1250,r:48,grid:44},
+  two:{fs:820,cx:540,cy:930},
+  days:{center:1,y:1330,fs:76}, until:{center:1,y:1416,fs:34},
+  rule:{x0:300,x1:780,y:1480},
+  comp:{center:1,y:1546,fs:50}, kmc:{center:1,y:1610,fs:20}, msg:{center:1,y:1668,fs:27},
+  names:{y:1704,side:120,lfs:20,nfs:30,below:1},
+  rings:[[1090,560,150],[-20,1880,140]], stars:[[150,470,12],[930,440,9]]}
+}[V];
+const page=document.getElementById('page'),svg=document.getElementById('art');
+page.style.width=L.W+'px';page.style.height=L.H+'px';
+svg.setAttribute('viewBox',`0 0 ${L.W} ${L.H}`);svg.setAttribute('width',L.W);svg.setAttribute('height',L.H);
+const el=(tag,a,parent=svg)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);parent.appendChild(e);return e;};
+const txt=(cls,html,cfg)=>{const d=document.createElement('div');d.className='t '+cls;d.innerHTML=html;d.style.fontSize=cfg.fs+'px';page.appendChild(d);
+  const h=d.offsetHeight;d.style.top=(cfg.y-h/2)+'px';
+  if(cfg.center){d.style.left='0';d.style.right='0';d.style.textAlign='center';}else{d.style.right=cfg.right+'px';}
+  return d;};
+const star=(x,y,s,fill,parent=svg)=>el('path',{d:`M${x} ${y-s} C${x+s*.15} ${y-s*.3} ${x+s*.3} ${y-s*.15} ${x+s} ${y} C${x+s*.3} ${y+s*.15} ${x+s*.15} ${y+s*.3} ${x} ${y+s} C${x-s*.15} ${y+s*.3} ${x-s*.3} ${y+s*.15} ${x-s} ${y} C${x-s*.3} ${y-s*.15} ${x-s*.15} ${y-s*.3} ${x} ${y-s}Z`,fill},parent);
+
+async function build(){
+  await document.fonts.load('800 100px Alexandria','٢يومان');await document.fonts.ready;
+  const C=L.card,T=L.two;
+  /* exact placement of the ٢ from its real outline */
+  const cv=document.createElement('canvas').getContext('2d');cv.font=`800 ${T.fs}px Alexandria`;
+  const m=cv.measureText('٢');const bw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,bh=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+  const gx=T.cx-bw/2+m.actualBoundingBoxLeft, gy=T.cy-bh/2+m.actualBoundingBoxAscent;
+  const gb={x0:T.cx-bw/2,x1:T.cx+bw/2,y0:T.cy-bh/2,y1:T.cy+bh/2};
+  const S=V==='a4'?1:1.6;
+
+  const defs=el('defs',{});
+  defs.innerHTML=`
+   <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="${L.W}" height="${L.H}">
+     <rect width="${L.W}" height="${L.H}" fill="#fff"/>
+     <text x="${gx}" y="${gy}" font-family="Alexandria" font-weight="800" font-size="${T.fs}" direction="ltr" fill="#000">٢</text>
+   </mask>
+   <clipPath id="win"><text x="${gx}" y="${gy}" font-family="Alexandria" font-weight="800" font-size="${T.fs}" direction="ltr">٢</text></clipPath>
+   <clipPath id="cardClip"><rect x="${C.x}" y="${C.y}" width="${C.w}" height="${C.h}" rx="${C.r}"/></clipPath>
+   <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="${22*S}" stdDeviation="${22*S}" flood-color="#4B3057" flood-opacity=".30"/></filter>
+   <filter id="b8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${7*S}"/></filter>
+   <filter id="b20" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="${20*S}"/></filter>`;
+
+  /* brand decor on the ground: thin corner rings, small four-point stars */
+  for(const [x,y,r] of L.rings){el('circle',{cx:x,cy:y,r,fill:'none',stroke:'#E2C6D8','stroke-width':1.5});el('circle',{cx:x,cy:y,r:r*1.34,fill:'none',stroke:'#E2C6D8','stroke-width':1.5,opacity:.6});}
+  for(const [x,y,s] of L.stars)if(s)star(x,y,s,'#D98DB8');
+
+  /* what the window opens onto: light, and a first star — the achievement to come */
+  const lightY=gb.y1-bh*0.12;
+  const stemX=gb.x0+bw*0.205;
+  el('ellipse',{cx:stemX,cy:lightY,rx:bw*0.3,ry:bh*0.3,fill:'#F4C3DD',opacity:.9,filter:'url(#b20)','clip-path':'url(#win)'});
+  
+
+  /* the card, with the ٢ cut through it */
+  const card=el('g',{filter:'url(#sh)'});
+  el('rect',{x:C.x,y:C.y,width:C.w,height:C.h,rx:C.r,fill:'#4B3057',mask:'url(#cut)'},card);
+  /* graph-paper grid, the quiet mathematics of the card */
+  const grid=el('g',{'clip-path':'url(#cardClip)',mask:'url(#cut)',stroke:'#F4C3DD','stroke-width':1,opacity:.075});
+  for(let x=C.x+C.grid;x<C.x+C.w;x+=C.grid)el('line',{x1:x,y1:C.y,x2:x,y2:C.y+C.h},grid);
+  for(let y=C.y+C.grid;y<C.y+C.h;y+=C.grid)el('line',{x1:C.x,y1:y,x2:C.x+C.w,y2:y},grid);
+  /* a single corner ring inside the card */
+  const cr=el('g',{'clip-path':'url(#cardClip)'});
+  el('circle',{cx:C.x+C.w,cy:C.y+C.h,r:C.w*0.3,fill:'none',stroke:'#A0709A','stroke-width':1.5,opacity:.35},cr);
+  el('circle',{cx:C.x+C.w,cy:C.y+C.h,r:C.w*0.4,fill:'none',stroke:'#A0709A','stroke-width':1.5,opacity:.2},cr);
+  /* depth of the cut: soft inner shadow along the top-left edges */
+  el('text',{x:gx+4*S,y:gy+10*S,'font-family':'Alexandria','font-weight':800,'font-size':T.fs,direction:'ltr',fill:'none',stroke:'#2E1D38','stroke-width':26*S,opacity:.42,filter:'url(#b8)','clip-path':'url(#win)'}).textContent='٢';
+  /* the star waiting inside the space */
+  const sx=stemX+bw*0.05, sy=lightY+bh*0.01;
+  el('circle',{cx:sx,cy:sy,r:26*S,fill:'#FFFFFF',opacity:.8,filter:'url(#b8)','clip-path':'url(#win)'});
+  star(sx,sy,18*S,'#A0709A').setAttribute('clip-path','url(#win)');
+
+  /* ---------- identity and words ---------- */
+  const lg=document.createElement('img');lg.src='school-logo.png';Object.assign(lg.style,{position:'absolute',left:L.logo.x+'px',top:L.logo.y+'px',height:L.logo.h+'px'});page.appendChild(lg);
+  const hd=document.createElement('div');hd.className='t hdr';hd.style.fontSize=L.hdr.fs+'px';hd.style.right=L.hdr.right+'px';
+  hd.innerHTML=`<span>ابتدائية مدرسة بنات الغد الأهلية</span><i style="width:${L.hdr.dash}px;margin-right:${L.hdr.fs*.7}px"></i>`;page.appendChild(hd);hd.style.top=(L.hdr.y-hd.offsetHeight/2)+'px';
+  txt('h1','لكل إنجاز بداية…',L.h1);
+  txt('h2','ولكل موهبة <em>فرصة</em> تستحق أن تُمنح.',L.h2);
+  txt('days','يومان',L.days);
+  txt('until','حتى إغلاق التسجيل',L.until);
+  const R=L.rule;el('line',{x1:R.x0,y1:R.y,x2:R.x1,y2:R.y,stroke:'#A0709A','stroke-width':1.5,opacity:.6});
+  txt('comp','مسابقة كاوست للرياضيات',L.comp);
+  txt('kmc','<span dir="ltr" style="display:inline-block">KAUST MATH COMPETITION | KMC</span>',L.kmc);
+  txt('msg','لأننا نرى في طلبتنا إمكانات تستحق أن تُكتشف.',L.msg);
+  const N=L.names;
+  for(const [side,label,name] of [['right','منسقة موهبة','أميرة العنيزة'],['left','مديرة المدرسة','عبير خالد']]){
+    const d=document.createElement('div');d.className='t nm';d.style[side]=N.side+'px';d.style.top=N.y+'px';d.style.textAlign=side;
+    d.innerHTML=`<small style="font-size:${N.lfs}px">${label}</small><b style="font-size:${N.nfs}px">${name}</b>`;page.appendChild(d);
+  }
+  return true;
+}
+window.ready=build();
+</script>
+</body>
+</html>

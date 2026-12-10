@@ -89,7 +89,7 @@ for i in range(int((27.0-19.5)/beat)):
 
 # ---------- Part 3: the triangle reveal ----------
 add(pad([36,48,55,60,62,67],26.8,3.0,amp=0.12,bright=4,a=0.6,r=0.4),26.8)     # Csus tension
-for k,t in enumerate((27.85,28.37,28.89)): piano(72+5*k,t,0.26,pan=(-0.4,0.4,0)[k]); piano(84+5*k,t,0.10)
+for k,t in enumerate((27.75,28.17,28.59,29.01)): piano(72+5*k,t,0.26,pan=(-0.4,0.4,0,-0.2)[k]); piano(84+5*k,t,0.10)
 riser(27.9,29.62,amp=0.16,f1=3400)
 reverse_swell(29.65,1.4,0.2,(65,72,77,81))
 boom(29.65,1.0,f0=75,f1=32,dur=4.0)
